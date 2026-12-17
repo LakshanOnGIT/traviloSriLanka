@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: #F4A340;
+  color: #142A30;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7EC3CD;
+  border-radius: 5px;
+}
+
+/* Privacy and Terms pages: readable prose without a typography plugin. */
+.legal h2 {
+  @apply mt-6 font-display text-xl font-extrabold text-ink first:mt-0;
+}
+.legal p,
+.legal li {
+  @apply leading-relaxed;
+}
+.legal ul {
+  @apply grid list-disc gap-1.5 pl-5;
+}
+.legal a {
+  @apply font-semibold text-lagoon-700 underline decoration-saffron-400 underline-offset-2 hover:text-lagoon-600;
+}
+.legal strong {
+  @apply text-ink;
+}

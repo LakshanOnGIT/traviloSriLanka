@@ -1,0 +1,32 @@
+# Next.js build output
+.next/
+out/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.production
+.env.development
+
+# OS / Editor
+.DS_Store
+.vscode/
+
+# macOS metadata (copied from a Mac: ._ files also break git's pack index)
+._*
+**/.DS_Store
+
+# Local run leftovers
+stderr.log
+*.tsbuildinfo
+
+# Upload packages made for cPanel
+deploy/

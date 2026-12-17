@@ -1,0 +1,442 @@
+{
+  "_note": "Starting data for Travilo FairPrice. Figures were checked by the Travilo team on 2026-12-13 (verified_at). Re-check them each season and update verified_at. Used as the fallback when Supabase is not configured, and turned into supabase/seed.sql by scripts/build-seed-sql.mjs.",
+  "settings": {
+    "usd_lkr_rate": 300
+  },
+  "fare_rules": [
+    {
+      "code": "street_tuk",
+      "label": "Street tuk",
+      "note": "Agree before you ride",
+      "kind": "street",
+      "vehicle": "tuk",
+      "base": 100,
+      "per_km": 90,
+      "min_fare": 200,
+      "low_factor": 1,
+      "high_factor": 1.3,
+      "high_min": 350,
+      "night_multiplier": 1.2,
+      "sort": 1,
+      "verified_at": "2026-12-13"
+    },
+    {
+      "code": "pickme_tuk",
+      "label": "PickMe Tuk",
+      "note": "Upfront price",
+      "kind": "app",
+      "vehicle": "tuk",
+      "base": 120,
+      "per_km": 85,
+      "min_fare": 200,
+      "low_factor": 0.95,
+      "high_factor": 1.05,
+      "high_min": 0,
+      "night_multiplier": 1.2,
+      "sort": 2,
+      "verified_at": "2026-12-13"
+    },
+    {
+      "code": "uber_tuk",
+      "label": "Uber Tuk",
+      "note": "May surge",
+      "kind": "app",
+      "vehicle": "tuk",
+      "base": 110,
+      "per_km": 88,
+      "min_fare": 200,
+      "low_factor": 0.95,
+      "high_factor": 1.25,
+      "high_min": 0,
+      "night_multiplier": 1.2,
+      "sort": 3,
+      "verified_at": "2026-12-13"
+    },
+    {
+      "code": "pickme_mini",
+      "label": "PickMe Mini",
+      "note": "Small car, A/C",
+      "kind": "app",
+      "vehicle": "car",
+      "base": 250,
+      "per_km": 130,
+      "min_fare": 400,
+      "low_factor": 0.95,
+      "high_factor": 1.05,
+      "high_min": 0,
+      "night_multiplier": 1.2,
+      "sort": 4,
+      "verified_at": "2026-12-13"
+    },
+    {
+      "code": "uber_zip",
+      "label": "Uber Zip",
+      "note": "Small car, A/C",
+      "kind": "app",
+      "vehicle": "car",
+      "base": 240,
+      "per_km": 135,
+      "min_fare": 400,
+      "low_factor": 0.95,
+      "high_factor": 1.25,
+      "high_min": 0,
+      "night_multiplier": 1.2,
+      "sort": 5,
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "fare_routes": [
+    {
+      "region": "Colombo",
+      "from_name": "Colombo Fort",
+      "to_name": "Galle Face Green",
+      "km": 2
+    },
+    {
+      "region": "Colombo",
+      "from_name": "Colombo Fort",
+      "to_name": "Pettah Market",
+      "km": 1.5
+    },
+    {
+      "region": "Colombo",
+      "from_name": "Galle Face",
+      "to_name": "Gangaramaya Temple",
+      "km": 2.5
+    },
+    {
+      "region": "Colombo",
+      "from_name": "Colombo Fort",
+      "to_name": "Bambalapitiya",
+      "km": 6
+    },
+    {
+      "region": "Colombo",
+      "from_name": "Colombo Fort",
+      "to_name": "Mount Lavinia",
+      "km": 12
+    },
+    {
+      "region": "Negombo",
+      "from_name": "Airport (BIA)",
+      "to_name": "Negombo beach",
+      "km": 10
+    },
+    {
+      "region": "Kandy",
+      "from_name": "Kandy station",
+      "to_name": "Temple of the Tooth",
+      "km": 1.5
+    },
+    {
+      "region": "Kandy",
+      "from_name": "Kandy town",
+      "to_name": "Bahirawakanda Buddha",
+      "km": 2
+    },
+    {
+      "region": "Kandy",
+      "from_name": "Kandy town",
+      "to_name": "Peradeniya Botanic Gardens",
+      "km": 6
+    },
+    {
+      "region": "Ella",
+      "from_name": "Ella town",
+      "to_name": "Nine Arch Bridge",
+      "km": 3
+    },
+    {
+      "region": "Ella",
+      "from_name": "Ella town",
+      "to_name": "Little Adam's Peak",
+      "km": 4.5
+    },
+    {
+      "region": "Ella",
+      "from_name": "Ella town",
+      "to_name": "Ravana Falls",
+      "km": 6
+    },
+    {
+      "region": "South coast",
+      "from_name": "Galle Fort",
+      "to_name": "Unawatuna",
+      "km": 6
+    },
+    {
+      "region": "South coast",
+      "from_name": "Mirissa beach",
+      "to_name": "Coconut Tree Hill",
+      "km": 2
+    },
+    {
+      "region": "South coast",
+      "from_name": "Mirissa",
+      "to_name": "Weligama",
+      "km": 7
+    },
+    {
+      "region": "Cultural Triangle",
+      "from_name": "Sigiriya village",
+      "to_name": "Pidurangala Rock",
+      "km": 3
+    },
+    {
+      "region": "Cultural Triangle",
+      "from_name": "Sigiriya",
+      "to_name": "Dambulla Cave Temple",
+      "km": 19
+    }
+  ],
+  "price_items": [
+    {
+      "category": "Entry fees (foreign adult)",
+      "name": "Sigiriya Rock Fortress",
+      "min_amount": 35,
+      "max_amount": 35,
+      "currency": "USD",
+      "note": "Charged in USD at the ticket office",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Entry fees (foreign adult)",
+      "name": "Pidurangala Rock",
+      "min_amount": 1000,
+      "max_amount": 1000,
+      "currency": "LKR",
+      "note": "Paid at the temple gate",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Entry fees (foreign adult)",
+      "name": "Temple of the Tooth, Kandy",
+      "min_amount": 2000,
+      "max_amount": 2000,
+      "currency": "LKR",
+      "note": "Cover shoulders and knees",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Entry fees (foreign adult)",
+      "name": "Dambulla Cave Temple",
+      "min_amount": 2000,
+      "max_amount": 2000,
+      "currency": "LKR",
+      "note": "Ticket office is at the foot of the steps",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Entry fees (foreign adult)",
+      "name": "Nine Arch Bridge, Ella",
+      "min_amount": 0,
+      "max_amount": 0,
+      "currency": "LKR",
+      "note": "Free. Nobody should charge you to walk there",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Entry fees (foreign adult)",
+      "name": "Galle Fort",
+      "min_amount": 0,
+      "max_amount": 0,
+      "currency": "LKR",
+      "note": "Free to walk around",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Transport",
+      "name": "Kandy → Ella train, 2nd class reserved",
+      "min_amount": 1000,
+      "max_amount": 2000,
+      "currency": "LKR",
+      "note": "Book only on the official site or at the station",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Transport",
+      "name": "Colombo → Galle express bus",
+      "min_amount": 600,
+      "max_amount": 1000,
+      "currency": "LKR",
+      "note": "Per person, from Makumbura",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Transport",
+      "name": "Yala safari jeep, half day",
+      "min_amount": 15000,
+      "max_amount": 22000,
+      "currency": "LKR",
+      "note": "Per jeep. Park ticket is extra",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Transport",
+      "name": "Mirissa whale watching",
+      "min_amount": 50,
+      "max_amount": 70,
+      "currency": "USD",
+      "note": "Per person. Season is Nov–Apr",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Transport",
+      "name": "Airport → Colombo taxi",
+      "min_amount": 7000,
+      "max_amount": 10000,
+      "currency": "LKR",
+      "note": "Per car, by expressway",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Food & drink",
+      "name": "King coconut (thambili)",
+      "min_amount": 150,
+      "max_amount": 250,
+      "currency": "LKR",
+      "note": "Roadside stall",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Food & drink",
+      "name": "Rice and curry, local place",
+      "min_amount": 600,
+      "max_amount": 1200,
+      "currency": "LKR",
+      "note": "Lunch portion",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Food & drink",
+      "name": "Chicken kottu",
+      "min_amount": 900,
+      "max_amount": 1600,
+      "currency": "LKR",
+      "note": "Evening street food",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Food & drink",
+      "name": "Hoppers (appa), each",
+      "min_amount": 60,
+      "max_amount": 150,
+      "currency": "LKR",
+      "note": "Egg hopper costs a little more",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Food & drink",
+      "name": "Milk tea",
+      "min_amount": 100,
+      "max_amount": 200,
+      "currency": "LKR",
+      "note": "Local tea shop",
+      "verified_at": "2026-12-13"
+    },
+    {
+      "category": "Food & drink",
+      "name": "Water, 1.5 L bottle",
+      "min_amount": 150,
+      "max_amount": 200,
+      "currency": "LKR",
+      "note": "Check the printed MRP",
+      "verified_at": "2026-12-13"
+    }
+  ],
+  "scams": [
+    {
+      "title": "\"The temple is closed today\"",
+      "area": "Kandy",
+      "severity": "high",
+      "body": "A friendly stranger says the site is closed for a ceremony and offers a tuk to a \"special\" temple. The ride ends at a gem or tea shop that pays them commission.",
+      "how_to_avoid": "Walk to the entrance and check for yourself."
+    },
+    {
+      "title": "Gems to resell at home",
+      "area": "Anywhere",
+      "severity": "high",
+      "body": "You are told you can buy gems cheaply and sell them abroad for double. The stones are overpriced or fake.",
+      "how_to_avoid": "Only buy from shops with a National Gem and Jewellery Authority certificate, and never as an investment."
+    },
+    {
+      "title": "Reserved train seats resold",
+      "area": "Ella",
+      "severity": "med",
+      "body": "Kandy to Ella reserved seats sell out, and touts sell them at several times the price or sell fake printouts.",
+      "how_to_avoid": "Buy on the official railway booking site or at the station. Unreserved tickets are sold on the day."
+    },
+    {
+      "title": "Tuk fare changes on arrival",
+      "area": "Anywhere",
+      "severity": "med",
+      "body": "The driver agreed a price but asks for more at the end, or says the price was per person.",
+      "how_to_avoid": "Agree the price for the whole tuk before you get in, or use the meter or a ride app."
+    },
+    {
+      "title": "Spice garden hard sell",
+      "area": "Cultural Triangle",
+      "severity": "med",
+      "body": "A free tour and massage end with strong pressure to buy oils and spices at several times the market price.",
+      "how_to_avoid": "Enjoy the tour and say no firmly. Buy spices at a supermarket."
+    },
+    {
+      "title": "Stilt fishermen photo fee",
+      "area": "South coast",
+      "severity": "low",
+      "body": "Posed stilt fishermen near Koggala ask for payment after you take a photo.",
+      "how_to_avoid": "Ask the price before you take a photo."
+    },
+    {
+      "title": "\"Elephant festival today only\"",
+      "area": "Colombo",
+      "severity": "med",
+      "body": "A stranger near Galle Face says there is a festival today and offers a cheap tuk. It ends at a shop.",
+      "how_to_avoid": "Decline and check events online."
+    }
+  ],
+  "phrases": [
+    {
+      "english": "How much?",
+      "sinhala": "කීයද?",
+      "sinhala_latin": "Kīyada?",
+      "tamil": "எவ்வளவு?",
+      "tamil_latin": "Evvalavu?"
+    },
+    {
+      "english": "Please use the meter",
+      "sinhala": "කරුණාකර මීටරය දාන්න",
+      "sinhala_latin": "Karunākara mītaraya dhānna",
+      "tamil": "மீட்டர் போடுங்க",
+      "tamil_latin": "Meetar podunga"
+    },
+    {
+      "english": "That's too expensive",
+      "sinhala": "ගාන වැඩියි",
+      "sinhala_latin": "Gāna wædiyi",
+      "tamil": "விலை அதிகம்",
+      "tamil_latin": "Vilai adhigam"
+    },
+    {
+      "english": "Stop here, please",
+      "sinhala": "මෙතන නවත්තන්න",
+      "sinhala_latin": "Methana nawaththanna",
+      "tamil": "இங்கே நிறுத்துங்க",
+      "tamil_latin": "Inge niruthunga"
+    },
+    {
+      "english": "No, thank you",
+      "sinhala": "එපා, ස්තුතියි",
+      "sinhala_latin": "Epā, sthuthiyi",
+      "tamil": "வேண்டாம், நன்றி",
+      "tamil_latin": "Vendaam, nandri"
+    },
+    {
+      "english": "Thank you",
+      "sinhala": "ස්තුතියි",
+      "sinhala_latin": "Sthuthiyi",
+      "tamil": "நன்றி",
+      "tamil_latin": "Nandri"
+    }
+  ]
+}

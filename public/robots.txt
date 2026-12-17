@@ -1,0 +1,95 @@
+# Googlebot
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+# Google-Extended
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+# Bingbot
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+# GPTBot
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+# OAI-SearchBot
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+# ChatGPT-User
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+# PerplexityBot
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+# Perplexity-User
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# ClaudeBot
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+# Claude-SearchBot
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+# Claude-User
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+# Applebot
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+# Applebot-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+# DuckDuckBot
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /api/
+
+# YandexBot
+User-agent: YandexBot
+Allow: /
+Disallow: /api/
+
+# meta-externalagent
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+
+# CCBot
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+
+# *
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Host
+Host: https://www.travilosrilanka.com
+
+# Sitemaps
+Sitemap: https://www.travilosrilanka.com/sitemap.xml
