@@ -9,10 +9,10 @@ import SectionHeading from './SectionHeading';
 import { vehicles } from './data';
 
 // Premium SUVs (lib/transfers/routes.ts `suv`): south-coast routes only, on enquiry (no price shown).
-// Photos supplied by the owner (21 Dec 2026).
+// Photos supplied by the owner (21 Dec 2026), on a white background.
 const premium = [
-  { name: 'Toyota Land Cruiser Prado', image: '/images/vehicle-prado.jpg' },
-  { name: 'Toyota Land Cruiser 300', image: '/images/vehicle-landcruiser-300.jpg' },
+  { name: 'Toyota Land Cruiser Prado', image: '/images/premium-prado.jpg' },
+  { name: 'Toyota Land Cruiser 300', image: '/images/premium-landcruiser-300.jpg' },
 ];
 const premiumPerks = [
   m('Spacious, quiet and air-conditioned'),
@@ -69,8 +69,9 @@ export default function FleetSection({ onBook }: { onBook: (interest: string) =>
           <div className="grid gap-4 sm:grid-cols-2">
             {premium.map((v) => (
               <figure key={v.image} className="grid gap-2">
-                <div className="relative aspect-[16/11] overflow-hidden rounded-2xl bg-lagoon-800">
-                  <Image src={v.image} alt={v.name} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" className="object-cover" />
+                {/* The photos are cut out on white: shown whole (contain) on a white card. */}
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white">
+                  <Image src={v.image} alt={v.name} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" className="object-contain p-2" />
                 </div>
                 <figcaption className="font-display font-bold">{v.name}</figcaption>
               </figure>
