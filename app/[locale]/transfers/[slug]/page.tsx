@@ -31,7 +31,7 @@ export const generateStaticParams = ({ params }: { params: { locale: string } })
 
 const bookHref = (id: string, vehicle: VehicleKind) => `/transfers?route=${id}${vehicle === 'car' ? '' : `&vehicle=${vehicle}`}#book`;
 const VEHICLE_ICON = { car: Car, van: Users, suv: Crown } as const;
-const bookLabel = (v: VehicleKind) => (v === 'suv' ? 'Book the SUV' : `Book by ${VEHICLES[v].label.toLowerCase()}`);
+const bookLabel = (v: VehicleKind) => (v === 'suv' ? 'Ask about the SUV' : `Book by ${VEHICLES[v].label.toLowerCase()}`);
 
 export function generateMetadata({ params }: Props): Metadata {
   const r = routeBySlug(params.slug);
@@ -71,7 +71,7 @@ export default function TransferRoutePage({ params }: Props) {
       description: routeDescription(r),
       provider: { '@id': `${SITE_URL}/#organization` },
       areaServed: { '@type': 'Country', name: 'Sri Lanka' },
-      offers: routeVehicles(r).map((v) => ({
+      offers: (['car', 'van'] as const).map((v) => ({
         '@type': 'Offer',
         name: `${VEHICLES[v].label}, ${VEHICLES[v].seats}`,
         price: r[v],
@@ -103,16 +103,16 @@ export default function TransferRoutePage({ params }: Props) {
             <div className={`grid gap-4 sm:grid-cols-2 ${r.suv ? 'xl:grid-cols-3' : ''}`}>
               {routeVehicles(r).map((v) => {
                 const Icon = VEHICLE_ICON[v];
-                const one = r[v]!;
+                const one = v === 'suv' ? null : r[v];
                 return (
                   <div key={v} className="grid content-start gap-3 rounded-3xl bg-white p-6 shadow-card ring-1 ring-sand-200">
                     <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-ink-faint">
                       <Icon size={17} /> {VEHICLES[v].label}
                       {v === 'suv' && <span className="rounded-full bg-saffron-100 px-2 py-0.5 text-[11px] text-saffron-800">New</span>}
                     </span>
-                    <span className="font-display text-4xl font-extrabold tabular-nums text-lagoon-800">USD {one}</span>
+                    <span className="font-display text-4xl font-extrabold tabular-nums text-lagoon-800">{one ? `USD ${one}` : 'On request'}</span>
                     <span className="text-sm text-ink-soft">
-                      Per vehicle, {VEHICLES[v].seats}. Both ways: USD {one * 2}.
+                      {one ? `Per vehicle, ${VEHICLES[v].seats}. Both ways: USD ${one * 2}.` : `${VEHICLES[v].seats}. Send the form and we quote within 3 hours.`}
                     </span>
                     <Link
                       href={bookHref(r.id, v)}

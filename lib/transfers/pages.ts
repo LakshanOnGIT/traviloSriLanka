@@ -154,7 +154,7 @@ export function routeDescription(r: Route): string {
 export function routeFaqs(r: Route): { q: string; a: string }[] {
   const p = ROUTE_PAGES[r.id];
   const airport = p.fromName === 'Colombo Airport';
-  const suv = r.suv ? ` A Premium SUV (${VEHICLES.suv.seats}) is USD ${r.suv}.` : '';
+  const suv = r.suv ? ` A Premium SUV (${VEHICLES.suv.seats}) is available on request; ask us for a price.` : '';
   const faqs = [
     {
       q: `How much is a taxi from ${p.fromName} to ${p.toName}?`,
@@ -166,7 +166,7 @@ export function routeFaqs(r: Route): { q: string; a: string }[] {
     },
     {
       q: `Can I book ${p.toName} to ${p.fromName} as well?`,
-      a: `Yes, at the same price. Tick “Return trip too” in the booking form to book both ways at once (USD ${r.car * 2} by car, USD ${r.van * 2} by van${r.suv ? `, USD ${r.suv * 2} by Premium SUV` : ''}), or send the trip back on its own.`,
+      a: `Yes, at the same price. Tick “Return trip too” in the booking form to book both ways at once (USD ${r.car * 2} by car, USD ${r.van * 2} by van), or send the trip back on its own.`,
     },
   ];
   if (airport) {

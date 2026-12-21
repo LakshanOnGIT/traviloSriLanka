@@ -74,7 +74,9 @@ export default function TransfersApp() {
     if (errors[e.target.name as keyof EnquiryErrors]) setErrors({ ...errors, [e.target.name]: undefined });
   };
 
-  const what = route ? `${routeLabel(route)}, ${VEHICLES[vehicle].label.toLowerCase()}${returnTrip ? ', return trip' : ''}, USD ${price}` : 'Another route (please quote)';
+  const what = route
+    ? `${routeLabel(route)}, ${VEHICLES[vehicle].label.toLowerCase()}${returnTrip ? ', return trip' : ''}, ${price ? `USD ${price}` : 'please quote'}`
+    : 'Another route (please quote)';
   const payload = {
     source: 'transfers' as const,
     language: locale,
@@ -124,7 +126,7 @@ export default function TransfersApp() {
           <p className="text-ink-soft">
             {t('Per vehicle, one way, all-inclusive. Car: {car}. Van: {van}.', { car: t(VEHICLES.car.seats), van: t(VEHICLES.van.seats) })}
           </p>
-          <p className="text-ink-soft">{t('New on the south coast: Premium SUV, {suv}.', { suv: t(VEHICLES.suv.seats) })}</p>
+          <p className="text-ink-soft">{t('New on the south coast: Premium SUV, {suv}. Price on request: choose “Ask” and we’ll quote.', { suv: t(VEHICLES.suv.seats) })}</p>
         </div>
         <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <table className="w-full min-w-[720px] overflow-hidden rounded-2xl bg-white text-left shadow-card ring-1 ring-sand-200">
@@ -152,6 +154,25 @@ export default function TransfersApp() {
                     {t(r.time).replace(/^about /, '')}
                   </td>
                   {(['car', 'van', 'suv'] as const).map((v) => {
+                    if (v === 'suv') {
+                      if (!r.suv)
+                        return (
+                          <td key={v} className="px-4 py-3 text-right text-ink-faint" aria-label={t('Not offered on this route')}>
+                            –
+                          </td>
+                        );
+                      return (
+                        <td key={v} className="px-4 py-3 text-right">
+                          <button
+                            onClick={() => choose(r.id, v)}
+                            className="rounded-full px-3.5 py-1.5 font-semibold text-lagoon-700 ring-1 ring-lagoon-300 transition-colors hover:bg-saffron-400 hover:text-ink hover:ring-saffron-400"
+                            aria-label={t('Ask for a Premium SUV price for {route}', { route: localRouteLabel(r, t) })}
+                          >
+                            {t('Ask')}
+                          </button>
+                        </td>
+                      );
+                    }
                     const one = r[v];
                     if (!one)
                       return (
@@ -167,9 +188,7 @@ export default function TransfersApp() {
                           aria-label={
                             v === 'car'
                               ? t('Book {route} by car for USD {price}', { route: localRouteLabel(r, t), price: one })
-                              : v === 'van'
-                                ? t('Book {route} by van for USD {price}', { route: localRouteLabel(r, t), price: one })
-                                : t('Book {route} by Premium SUV for USD {price}', { route: localRouteLabel(r, t), price: one })
+                              : t('Book {route} by van for USD {price}', { route: localRouteLabel(r, t), price: one })
                           }
                         >
                           {t('USD {price}', { price: one })}
