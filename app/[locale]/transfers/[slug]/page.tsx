@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, BookOpen, Car, Check, Clock, MessageCircle, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, Car, Check, Clock, Crown, MessageCircle, Users } from 'lucide-react';
 import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';
 import FaqList from '@/components/site/FaqList';
@@ -9,7 +9,7 @@ import { GuideHero, SectionTitle } from '@/components/guides/GuideParts';
 import { TRAVILO_WHATSAPP } from '@/lib/enquiry';
 import { englishOnly } from '@/lib/i18n/server';
 import { SITE_URL, breadcrumbLd, faqLd, ldGraph } from '@/lib/site';
-import { INCLUDED, VEHICLES, routes, type VehicleKind } from '@/lib/transfers/routes';
+import { INCLUDED, VEHICLES, routeVehicles, routes, type VehicleKind } from '@/lib/transfers/routes';
 import {
   relatedRoutes,
   routeBySlug,
@@ -29,7 +29,9 @@ export const dynamicParams = false;
 export const generateStaticParams = ({ params }: { params: { locale: string } }) =>
   params.locale !== 'en' ? [] : routes.map((r) => ({ slug: r.slug }));
 
-const bookHref = (id: string, vehicle: VehicleKind) => `/transfers?route=${id}${vehicle === 'van' ? '&vehicle=van' : ''}#book`;
+const bookHref = (id: string, vehicle: VehicleKind) => `/transfers?route=${id}${vehicle === 'car' ? '' : `&vehicle=${vehicle}`}#book`;
+const VEHICLE_ICON = { car: Car, van: Users, suv: Crown } as const;
+const bookLabel = (v: VehicleKind) => (v === 'suv' ? 'Book the SUV' : `Book by ${VEHICLES[v].label.toLowerCase()}`);
 
 export function generateMetadata({ params }: Props): Metadata {
   const r = routeBySlug(params.slug);
@@ -69,7 +71,7 @@ export default function TransferRoutePage({ params }: Props) {
       description: routeDescription(r),
       provider: { '@id': `${SITE_URL}/#organization` },
       areaServed: { '@type': 'Country', name: 'Sri Lanka' },
-      offers: (['car', 'van'] as const).map((v) => ({
+      offers: routeVehicles(r).map((v) => ({
         '@type': 'Offer',
         name: `${VEHICLES[v].label}, ${VEHICLES[v].seats}`,
         price: r[v],
@@ -88,7 +90,7 @@ export default function TransferRoutePage({ params }: Props) {
         crumbs={[{ name: 'Transfers', href: '/transfers' }, { name }]}
         eyebrow={`Private transfer · from USD ${r.car}`}
         title={`${name} taxi`}
-        intro={`A private car or van with your own driver from ${r.from} to ${r.to}${p.alsoKnownAs ? ` (and ${p.alsoKnownAs})` : ''}. One fixed, all-inclusive price per vehicle; ${r.time}.`}
+        intro={`A private car, van${r.suv ? ' or premium SUV' : ''} with your own driver from ${r.from} to ${r.to}${p.alsoKnownAs ? ` (and ${p.alsoKnownAs})` : ''}. One fixed, all-inclusive price per vehicle; ${r.time}.`}
         image={guide?.image ?? '/images/hero-beach.jpeg'}
         imageAlt={guide?.imageAlt ?? "Beach on Sri Lanka's south coast"}
       />
@@ -98,24 +100,29 @@ export default function TransferRoutePage({ params }: Props) {
           {/* Prices */}
           <section className="grid gap-4" aria-labelledby="prices">
             <SectionTitle id="prices">Price, one way</SectionTitle>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {(['car', 'van'] as const).map((v) => (
-                <div key={v} className="grid gap-3 rounded-3xl bg-white p-6 shadow-card ring-1 ring-sand-200">
-                  <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-ink-faint">
-                    {v === 'car' ? <Car size={17} /> : <Users size={17} />} {VEHICLES[v].label}
-                  </span>
-                  <span className="font-display text-4xl font-extrabold tabular-nums text-lagoon-800">USD {r[v]}</span>
-                  <span className="text-sm text-ink-soft">
-                    Per vehicle, {VEHICLES[v].seats}. Both ways: USD {r[v] * 2}.
-                  </span>
-                  <Link
-                    href={bookHref(r.id, v)}
-                    className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-saffron-400 px-5 py-3 font-bold text-ink hover:bg-saffron-300"
-                  >
-                    Book by {VEHICLES[v].label.toLowerCase()} <ArrowRight size={17} />
-                  </Link>
-                </div>
-              ))}
+            <div className={`grid gap-4 sm:grid-cols-2 ${r.suv ? 'xl:grid-cols-3' : ''}`}>
+              {routeVehicles(r).map((v) => {
+                const Icon = VEHICLE_ICON[v];
+                const one = r[v]!;
+                return (
+                  <div key={v} className="grid content-start gap-3 rounded-3xl bg-white p-6 shadow-card ring-1 ring-sand-200">
+                    <span className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-ink-faint">
+                      <Icon size={17} /> {VEHICLES[v].label}
+                      {v === 'suv' && <span className="rounded-full bg-saffron-100 px-2 py-0.5 text-[11px] text-saffron-800">New</span>}
+                    </span>
+                    <span className="font-display text-4xl font-extrabold tabular-nums text-lagoon-800">USD {one}</span>
+                    <span className="text-sm text-ink-soft">
+                      Per vehicle, {VEHICLES[v].seats}. Both ways: USD {one * 2}.
+                    </span>
+                    <Link
+                      href={bookHref(r.id, v)}
+                      className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-saffron-400 px-5 py-3 font-bold text-ink hover:bg-saffron-300"
+                    >
+                      {bookLabel(v)} <ArrowRight size={17} />
+                    </Link>
+                  </div>
+                );
+              })}
             </div>
             <p className="flex items-center gap-2 text-sm text-ink-soft">
               <Clock size={16} className="text-saffron-600" /> Driving time: {r.time}. Same price day or night; pay the driver at the end.

@@ -8,7 +8,7 @@ import { whatsappLink, type EnquiryErrors } from '@/lib/enquiry';
 import { colomboToday } from '@/lib/parties/schedule';
 import { useI18n } from '@/lib/i18n/client';
 import { m } from '@/lib/i18n/mark';
-import { INCLUDED, VEHICLES, localRouteLabel, routeById, routeLabel, routePath, routes, transferPrice, type VehicleKind } from '@/lib/transfers/routes';
+import { INCLUDED, VEHICLES, localRouteLabel, routeById, routeLabel, routePath, routeVehicles, routes, transferPrice, type VehicleKind } from '@/lib/transfers/routes';
 import { hasTripDetails, readPrefill } from '@/lib/transfers/prefill';
 
 // What the form sends (route label, vehicle, notes) stays English for our team; only what the
@@ -28,7 +28,7 @@ const scrollToForm = () => document.getElementById('book')?.scrollIntoView({ beh
 export default function TransfersApp() {
   const { t, locale, href } = useI18n();
   const [routeId, setRouteId] = useState(routes[0].id);
-  const [vehicle, setVehicle] = useState<VehicleKind>('car');
+  const [picked, setVehicle] = useState<VehicleKind>('car');
   const [returnTrip, setReturnTrip] = useState(false);
   const [form, setForm] = useState(empty);
   const [errors, setErrors] = useState<EnquiryErrors>({});
@@ -57,6 +57,9 @@ export default function TransfersApp() {
   }, []);
 
   const route = routeById(routeId);
+  // The Premium SUV is offered on some routes only: on any other route the form falls back to the car.
+  const vehicles: VehicleKind[] = route ? routeVehicles(route) : ['car', 'van'];
+  const vehicle: VehicleKind = vehicles.includes(picked) ? picked : 'car';
   const price = route ? transferPrice(route, vehicle, returnTrip) : null;
 
   const choose = (id: string, v: VehicleKind) => {
@@ -121,15 +124,17 @@ export default function TransfersApp() {
           <p className="text-ink-soft">
             {t('Per vehicle, one way, all-inclusive. Car: {car}. Van: {van}.', { car: t(VEHICLES.car.seats), van: t(VEHICLES.van.seats) })}
           </p>
+          <p className="text-ink-soft">{t('New on the south coast: Premium SUV, {suv}.', { suv: t(VEHICLES.suv.seats) })}</p>
         </div>
         <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          <table className="w-full min-w-[620px] overflow-hidden rounded-2xl bg-white text-left shadow-card ring-1 ring-sand-200">
+          <table className="w-full min-w-[720px] overflow-hidden rounded-2xl bg-white text-left shadow-card ring-1 ring-sand-200">
             <thead className="bg-lagoon-900 text-sm text-white">
               <tr>
                 <th className="px-4 py-3 font-semibold">{t('Route')}</th>
                 <th className="px-4 py-3 font-semibold">{t('Time')}</th>
                 <th className="px-4 py-3 text-right font-semibold">{t(VEHICLES.car.label)}</th>
                 <th className="px-4 py-3 text-right font-semibold">{t(VEHICLES.van.label)}</th>
+                <th className="px-4 py-3 text-right font-semibold">{t(VEHICLES.suv.label)}</th>
               </tr>
             </thead>
             <tbody>
@@ -146,21 +151,32 @@ export default function TransfersApp() {
                     {/* English drops the leading "about" here; a translation is shown as written. */}
                     {t(r.time).replace(/^about /, '')}
                   </td>
-                  {(['car', 'van'] as const).map((v) => (
-                    <td key={v} className="px-4 py-3 text-right">
-                      <button
-                        onClick={() => choose(r.id, v)}
-                        className="rounded-full bg-lagoon-50 px-3.5 py-1.5 font-display font-extrabold tabular-nums text-lagoon-700 transition-colors hover:bg-saffron-400 hover:text-ink"
-                        aria-label={
-                          v === 'car'
-                            ? t('Book {route} by car for USD {price}', { route: localRouteLabel(r, t), price: r.car })
-                            : t('Book {route} by van for USD {price}', { route: localRouteLabel(r, t), price: r.van })
-                        }
-                      >
-                        {t('USD {price}', { price: v === 'car' ? r.car : r.van })}
-                      </button>
-                    </td>
-                  ))}
+                  {(['car', 'van', 'suv'] as const).map((v) => {
+                    const one = r[v];
+                    if (!one)
+                      return (
+                        <td key={v} className="px-4 py-3 text-right text-ink-faint" aria-label={t('Not offered on this route')}>
+                          –
+                        </td>
+                      );
+                    return (
+                      <td key={v} className="px-4 py-3 text-right">
+                        <button
+                          onClick={() => choose(r.id, v)}
+                          className="rounded-full bg-lagoon-50 px-3.5 py-1.5 font-display font-extrabold tabular-nums text-lagoon-700 transition-colors hover:bg-saffron-400 hover:text-ink"
+                          aria-label={
+                            v === 'car'
+                              ? t('Book {route} by car for USD {price}', { route: localRouteLabel(r, t), price: one })
+                              : v === 'van'
+                                ? t('Book {route} by van for USD {price}', { route: localRouteLabel(r, t), price: one })
+                                : t('Book {route} by Premium SUV for USD {price}', { route: localRouteLabel(r, t), price: one })
+                          }
+                        >
+                          {t('USD {price}', { price: one })}
+                        </button>
+                      </td>
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>
@@ -220,7 +236,7 @@ export default function TransfersApp() {
                 <fieldset className="grid gap-1.5">
                   <legend className="mb-1.5 text-sm font-semibold">{t('Vehicle')}</legend>
                   <div className="flex gap-2">
-                    {(['car', 'van'] as const).map((v) => (
+                    {vehicles.map((v) => (
                       <button
                         type="button"
                         key={v}

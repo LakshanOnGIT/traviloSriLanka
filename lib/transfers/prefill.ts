@@ -68,7 +68,7 @@ export function readPrefill(query: string | URLSearchParams, today?: string): Tr
   const route = q.get('route');
   if (route && (routeById(route) || route === 'other')) out.route = route;
   const vehicle = q.get('vehicle');
-  if (vehicle === 'car' || vehicle === 'van') out.vehicle = vehicle;
+  if (vehicle === 'car' || vehicle === 'van' || vehicle === 'suv') out.vehicle = vehicle;
 
   const notPast = (d: string | undefined) => (d && (!today || d >= today) ? d : undefined);
   const date = notPast(calendarDate(q.get('date')));

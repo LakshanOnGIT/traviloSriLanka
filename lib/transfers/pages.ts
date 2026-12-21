@@ -154,10 +154,11 @@ export function routeDescription(r: Route): string {
 export function routeFaqs(r: Route): { q: string; a: string }[] {
   const p = ROUTE_PAGES[r.id];
   const airport = p.fromName === 'Colombo Airport';
+  const suv = r.suv ? ` A Premium SUV (${VEHICLES.suv.seats}) is USD ${r.suv}.` : '';
   const faqs = [
     {
       q: `How much is a taxi from ${p.fromName} to ${p.toName}?`,
-      a: `USD ${r.car} by car (${VEHICLES.car.seats}) or USD ${r.van} by van (${VEHICLES.van.seats}). The price is per vehicle, one way, and includes fuel, highway tolls, parking and the driver. You pay the driver at the end, in rupees or US dollars.`,
+      a: `USD ${r.car} by car (${VEHICLES.car.seats}) or USD ${r.van} by van (${VEHICLES.van.seats}).${suv} The price is per vehicle, one way, and includes fuel, highway tolls, parking and the driver. You pay the driver at the end, in rupees or US dollars.`,
     },
     {
       q: `How long does it take from ${p.fromName} to ${p.toName}?`,
@@ -165,7 +166,7 @@ export function routeFaqs(r: Route): { q: string; a: string }[] {
     },
     {
       q: `Can I book ${p.toName} to ${p.fromName} as well?`,
-      a: `Yes, at the same price. Tick “Return trip too” in the booking form to book both ways at once (USD ${r.car * 2} by car, USD ${r.van * 2} by van), or send the trip back on its own.`,
+      a: `Yes, at the same price. Tick “Return trip too” in the booking form to book both ways at once (USD ${r.car * 2} by car, USD ${r.van * 2} by van${r.suv ? `, USD ${r.suv * 2} by Premium SUV` : ''}), or send the trip back on its own.`,
     },
   ];
   if (airport) {

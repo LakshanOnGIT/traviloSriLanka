@@ -48,7 +48,7 @@ export function GET() {
     `Example: ${bookingLink({ route: 'cmb-mirissa', vehicle: 'car', date: '2027-01-04', time: '08:20', flight: 'EK650', people: 2, bags: 2, dropoff: 'Hotel name, Mirissa' })}`,
     '',
     'Route ids and one-way prices per vehicle (USD, all-inclusive):',
-    ...routes.map((r) => `- ${r.id}: ${r.from} to ${r.to}, about ${r.time.replace(/^about /, '')}; car USD ${r.car}, van USD ${r.van}; page ${SITE_URL}${routePath(r)}`),
+    ...routes.map((r) => `- ${r.id}: ${r.from} to ${r.to}, about ${r.time.replace(/^about /, '')}; car USD ${r.car}, van USD ${r.van}${r.suv ? `, premium SUV USD ${r.suv}` : ''}; page ${SITE_URL}${routePath(r)}`),
     '',
     '## Free travel tools and guides',
     link(GUIDE_PATHS.hub, 'Sri Lanka travel guide', 'visas, money, transport, safety, etiquette'),
