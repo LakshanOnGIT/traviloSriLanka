@@ -90,7 +90,7 @@ export default function TransferRoutePage({ params }: Props) {
         crumbs={[{ name: 'Transfers', href: '/transfers' }, { name }]}
         eyebrow={`Private transfer · from USD ${r.car}`}
         title={`${name} taxi`}
-        intro={`A private car, van${r.suv ? ' or premium SUV' : ''} with your own driver from ${r.from} to ${r.to}${p.alsoKnownAs ? ` (and ${p.alsoKnownAs})` : ''}. One fixed, all-inclusive price per vehicle; ${r.time}.`}
+        intro={`A private car${r.suv ? ', van or premium SUV' : ' or van'} with your own driver from ${r.from} to ${r.to}${p.alsoKnownAs ? ` (and ${p.alsoKnownAs})` : ''}. One fixed, all-inclusive price per vehicle; ${r.time}.`}
         image={guide?.image ?? '/images/hero-beach.jpeg'}
         imageAlt={guide?.imageAlt ?? "Beach on Sri Lanka's south coast"}
       />

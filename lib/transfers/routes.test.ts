@@ -21,7 +21,7 @@ describe('transfer routes', () => {
   it('offers the Premium SUV on the south-coast routes only, on enquiry (no price)', () => {
     const withSuv = routes.filter((r) => r.suv);
     expect(withSuv.map((r) => r.id).sort()).toEqual(
-      ['cmb-bentota', 'cmb-galle', 'cmb-hiriketiya', 'cmb-matara', 'cmb-mirissa', 'cmb-weligama',
+      ['cmb-bentota', 'cmb-galle', 'cmb-hikkaduwa', 'cmb-hiriketiya', 'cmb-matara', 'cmb-mirissa', 'cmb-weligama',
         'mirissa-ella', 'mirissa-galle', 'mirissa-hikkaduwa', 'mirissa-hiriketiya', 'mirissa-udawalawe', 'mirissa-yala'],
     );
     withSuv.forEach((r) => {

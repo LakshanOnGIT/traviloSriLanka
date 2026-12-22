@@ -52,6 +52,12 @@ export const ROUTE_PAGES: Record<string, RoutePage> = {
     about:
       'Galle Fort’s walls, lanes and cafés are the south coast’s main sight, and Unawatuna’s calm bay is ten minutes beyond it. It is the shortest of the south coast airport runs, on the Southern Expressway.',
   },
+  'cmb-hikkaduwa': {
+    fromName: 'Colombo Airport',
+    toName: 'Hikkaduwa',
+    about:
+      'Hikkaduwa is a lively beach town between Bentota and Galle, known for surf, snorkelling and turtles on the reef, with its own weekly party nights. Most of the drive is on the expressways, so you can be on the beach the same afternoon if you land by midday.',
+  },
   'cmb-hiriketiya': {
     fromName: 'Colombo Airport',
     toName: 'Hiriketiya',
@@ -65,6 +71,12 @@ export const ROUTE_PAGES: Record<string, RoutePage> = {
     guide: 'bentota',
     about:
       'Bentota is the closest of the big beach resorts to the airport, with wide sands, a river for boat trips and water sports. The drive uses the expressways most of the way.',
+  },
+  'cmb-negombo': {
+    fromName: 'Colombo Airport',
+    toName: 'Negombo',
+    about:
+      'Negombo is the beach town closest to the airport, which makes it an easy first night after a late landing or a relaxed last night before an early flight. Your driver takes you straight to your hotel door, and can bring you back to the airport at any hour.',
   },
   'cmb-kandy': {
     fromName: 'Colombo Airport',
@@ -183,7 +195,7 @@ export function routeFaqs(r: Route): { q: string; a: string }[] {
 }
 
 /** Other routes to show on a route page: same start first, then routes to or from the same place. */
-export function relatedRoutes(r: Route, max = 6): Route[] {
+export function relatedRoutes(r: Route, max = 8): Route[] {
   const p = ROUTE_PAGES[r.id];
   const sameStart = routes.filter((o) => o.id !== r.id && ROUTE_PAGES[o.id].fromName === p.fromName);
   const samePlace = routes.filter(

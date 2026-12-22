@@ -7,6 +7,9 @@
 // against your own and partner drivers' costs
 // (exchange rate, fuel price). Travel times match the destination guides.
 //
+// Airport to Hikkaduwa and Negombo added 22 Dec 2026 at peak prices (approved by the owner).
+// Negombo needs a driver based near the airport. Off-season, take no more than USD 5 off the Hikkaduwa car.
+//
 // Premium SUV (owner, 21 Dec 2026): offered on the south-coast routes only, on enquiry: no price is
 // shown; we quote each request. Routes without `suv` don't offer it.
 //
@@ -52,8 +55,10 @@ export const routes: Route[] = [
   { id: 'cmb-weligama', slug: 'colombo-airport-to-weligama', from: m('Colombo airport (BIA)'), to: m('Weligama or Ahangama'), time: m('about 2.5 hours'), car: 86, van: 125, suv: true, popular: true },
   { id: 'cmb-matara', slug: 'colombo-airport-to-matara', from: m('Colombo airport (BIA)'), to: m('Matara, Madiha or Polhena'), time: m('about 3 hours'), car: 80, van: 115, suv: true, popular: true },
   { id: 'cmb-galle', slug: 'colombo-airport-to-galle', from: m('Colombo airport (BIA)'), to: m('Galle or Unawatuna'), time: m('about 2 to 2.5 hours'), car: 78, van: 115, suv: true, popular: true },
+  { id: 'cmb-hikkaduwa', slug: 'colombo-airport-to-hikkaduwa', from: m('Colombo airport (BIA)'), to: 'Hikkaduwa', time: m('about 2 to 2.5 hours'), car: 75, van: 105, suv: true },
   { id: 'cmb-hiriketiya', slug: 'colombo-airport-to-hiriketiya', from: m('Colombo airport (BIA)'), to: m('Hiriketiya or Dikwella'), time: m('about 3.5 hours'), car: 98, van: 140, suv: true },
   { id: 'cmb-bentota', slug: 'colombo-airport-to-bentota', from: m('Colombo airport (BIA)'), to: 'Bentota', time: m('about 2 hours'), car: 65, van: 95, suv: true },
+  { id: 'cmb-negombo', slug: 'colombo-airport-to-negombo', from: m('Colombo airport (BIA)'), to: 'Negombo', time: m('about 20 to 30 minutes'), car: 22, van: 35 },
   { id: 'cmb-kandy', slug: 'colombo-airport-to-kandy', from: m('Colombo airport (BIA)'), to: 'Kandy', time: m('about 3 hours'), car: 70, van: 105 },
   { id: 'cmb-ella', slug: 'colombo-airport-to-ella', from: m('Colombo airport (BIA)'), to: 'Ella', time: m('about 6 to 7 hours'), car: 160, van: 220 },
   { id: 'mirissa-galle', slug: 'mirissa-to-galle', from: 'Mirissa', to: m('Galle or Unawatuna'), time: m('about 45 minutes to 1 hour'), car: 43, van: 63, suv: true },
