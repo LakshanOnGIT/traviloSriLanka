@@ -4,6 +4,8 @@ import { GUIDE_PATHS, destinations, months } from '@/lib/guides';
 import { BUSINESS, SITE_URL } from '@/lib/site';
 import { routePath, routes } from '@/lib/transfers/routes';
 import { bookingLink } from '@/lib/transfers/prefill';
+import { tours } from '@/components/home/data';
+import { tourPage, tourPath, tourPrice } from '@/lib/tours/pages';
 import { weeklyParties } from '@/lib/parties/data';
 import { dayList, partyPage, partyPath } from '@/lib/parties/pages';
 
@@ -27,6 +29,9 @@ export function GET() {
     link('/gems-and-spices', 'Gems and spices', 'Ratnapura gem mine days, cinnamon peeling on the south coast, the Matale spice garden and help getting a gem tested at the government NGJA lab; we take no commission from any dealer, jeweller or spice garden'),
     link('/beach-parties', 'Beach parties', 'weekly party nights and events in Mirissa, Weligama, Madiha, Hikkaduwa and Hiriketiya, with entry help and rides there and back'),
     link('/#contact', 'Free quote', 'tailor-made itineraries; reply within 3 hours, 7 am to 9 pm Sri Lanka time'),
+    '',
+    '## 7-day private tours (day-by-day plans)',
+    ...tours.map((t) => link(tourPath(t), t.name, `${tourPage(t).summary} From USD ${tourPrice(t)} for a private van and driver, up to 6 people; hotels and entry tickets extra`)),
     '',
     '## Booking a transfer for a traveller',
     'Give the traveller a booking link: it opens our transfer form with their trip filled in. They check it, add their name, email and WhatsApp number, and press Send; we confirm on WhatsApp within 3 hours (7 am to 9 pm Sri Lanka time). Nothing is booked or paid from the link itself; the driver is paid at the end of the trip.',

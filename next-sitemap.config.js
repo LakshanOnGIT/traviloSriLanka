@@ -25,7 +25,7 @@ const AI_AND_SEARCH_BOTS = [
 const priorityFor = (path) => {
   if (path === '/') return 1.0;
   if (['/beach-parties', '/transfers', '/sri-lanka-travel-guide', '/best-time-to-visit-sri-lanka', '/destinations', '/fair-prices', '/gems-and-spices'].includes(path)) return 0.9;
-  if (path.startsWith('/transfers/') || path.startsWith('/destinations/') || path.startsWith('/best-time-to-visit-sri-lanka/')) return 0.8;
+  if (path.startsWith('/tours/') || path.startsWith('/transfers/') || path.startsWith('/destinations/') || path.startsWith('/best-time-to-visit-sri-lanka/')) return 0.8;
   if (path.startsWith('/beach-parties/')) return 0.7;
   if (['/privacy', '/terms'].includes(path)) return 0.2;
   return 0.6;

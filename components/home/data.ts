@@ -20,6 +20,7 @@ export const VAN_SEATS = 6;
 export const tours = [
   {
     id: 1,
+    slug: '7-day-cultural-triangle-and-coast',
     name: m('Cultural Triangle & Coast'),
     days: m('7 days'),
     dayCount: 7,
@@ -29,6 +30,7 @@ export const tours = [
   },
   {
     id: 2,
+    slug: '7-day-tea-country-and-ella',
     name: m('Highland Tea Plantation Escape'),
     days: m('7 days'),
     dayCount: 7,
@@ -38,6 +40,7 @@ export const tours = [
   },
   {
     id: 3,
+    slug: '7-day-south-coast-beaches',
     name: m('Golden Coast & Beaches'),
     days: m('7 days'),
     dayCount: 7,
@@ -47,6 +50,7 @@ export const tours = [
   },
   {
     id: 4,
+    slug: '7-day-wildlife-safari',
     name: m('Wildlife Safari: Yala & Udawalawe'),
     days: m('7 days'),
     dayCount: 7,
@@ -55,6 +59,9 @@ export const tours = [
     highlights: m('Two jeep safaris: elephant herds in Udawalawe and leopards in Yala, plus the Elephant Transit Home and a cool-down in Ella.'),
   },
 ];
+
+/** The tour's own page (text in lib/tours/pages.ts). Kept here so the home page doesn't load that text. */
+export const tourPath = (tour: { slug: string }) => `/tours/${tour.slug}`;
 
 export type DestinationIcon = 'landmark' | 'mountain' | 'waves' | 'leaf' | 'train';
 

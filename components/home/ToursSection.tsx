@@ -1,13 +1,14 @@
 'use client';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowRight, Clock, MapPin } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { useI18n } from '@/lib/i18n/client';
 import SectionHeading from './SectionHeading';
-import { VAN_DAY_RATE_USD, VAN_SEATS, tours } from './data';
+import { VAN_DAY_RATE_USD, VAN_SEATS, tourPath, tours } from './data';
 
 export default function ToursSection({ onAsk }: { onAsk: (interest: string) => void }) {
-  const { t, rich, intl } = useI18n();
+  const { t, rich, intl, href } = useI18n();
   return (
     <section id="tours" className="scroll-mt-20 py-20 sm:py-24">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:px-8">
@@ -26,7 +27,9 @@ export default function ToursSection({ onAsk }: { onAsk: (interest: string) => v
                 </span>
               </div>
               <div className="flex flex-1 flex-col gap-3 p-5">
-                <h3 className="font-display text-lg font-bold leading-snug text-ink">{t(tour.name)}</h3>
+                <h3 className="font-display text-lg font-bold leading-snug text-ink">
+                  <Link href={href(tourPath(tour))} className="hover:text-lagoon-700">{t(tour.name)}</Link>
+                </h3>
                 <p className="flex items-start gap-1.5 text-xs font-semibold uppercase tracking-wide text-lagoon-700">
                   <MapPin size={14} className="mt-px shrink-0" /> {t(tour.route)}
                 </p>
@@ -42,6 +45,9 @@ export default function ToursSection({ onAsk }: { onAsk: (interest: string) => v
                       },
                     )}
                   </p>
+                  <Link href={href(tourPath(tour))} className="text-center text-sm font-semibold text-lagoon-700 underline decoration-saffron-400 underline-offset-4 hover:text-lagoon-600">
+                    {t('See the day-by-day plan')}
+                  </Link>
                   <button
                     className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-lagoon-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-lagoon-600"
                     onClick={() => {
