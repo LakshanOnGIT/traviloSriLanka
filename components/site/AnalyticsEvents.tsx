@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { trackEvent } from '@/lib/analytics';
+import { captureVisit } from '@/lib/visit';
 
 // Site-wide GA4 events, so every page is measured the same way without wiring each button:
 //   ui_click          every link and button: its text, where it points and which section it sits in
@@ -33,6 +34,9 @@ function contactEvent(href: string) {
 
 export default function AnalyticsEvents() {
   const pathname = usePathname();
+
+  // First page and referrer, for the enquiry forms. In memory only; not sent to Google Analytics.
+  useEffect(captureVisit, []);
 
   // Clicks, FAQ opens and form starts: one listener each on the document.
   useEffect(() => {

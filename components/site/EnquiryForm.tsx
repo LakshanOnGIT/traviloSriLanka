@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { MessageCircle, Phone, Mail, X, CheckCircle2 } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { trackFormError } from '@/components/site/AnalyticsEvents';
-import { whatsappLink, type EnquiryErrors } from '@/lib/enquiry';
+import FoundViaSelect from '@/components/site/FoundViaSelect';
+import { whatsappLink, type EnquiryErrors, type FoundVia } from '@/lib/enquiry';
+import { currentVisit } from '@/lib/visit';
 import { useI18n } from '@/lib/i18n/client';
 import { m } from '@/lib/i18n/mark';
 
@@ -13,7 +15,7 @@ type Status =
   | { kind: 'sent' }
   | { kind: 'error'; message: string; whatsapp: boolean };
 
-const empty = { name: '', email: '', whatsapp: '', travelDates: '', message: '' };
+const empty = { name: '', email: '', whatsapp: '', travelDates: '', message: '', foundVia: '' as FoundVia | '' };
 
 const fieldClass = (bad?: string) =>
   `w-full px-4 py-2.5 border-2 rounded-xl focus:ring-2 focus:ring-saffron-400 focus:border-saffron-400 focus:outline-none transition-colors ${
@@ -55,7 +57,7 @@ export default function EnquiryForm({
       const res = await fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, interests, website: honeypot, language: locale }),
+        body: JSON.stringify({ ...form, ...currentVisit(), interests, website: honeypot, language: locale }),
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
@@ -158,6 +160,8 @@ export default function EnquiryForm({
                     placeholder={t('Places you want to see, budget, airport pickup, help with your ETA visa…')}
                     value={form.message} onChange={set} className={fieldClass()} />
         </Field>
+        <FoundViaSelect value={form.foundVia} onChange={(foundVia) => setForm({ ...form, foundVia })}
+                        className={fieldClass()} labelClassName="text-sm font-medium text-ink" />
         {/* Hidden from people; bots fill it in. */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 

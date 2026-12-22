@@ -14,7 +14,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
   return (
     <LegalPage
       title="Privacy policy"
-      updated="14 December 2026"
+      updated="22 December 2026"
       intro="We only ask for what we need to plan your trip, and we never sell your information. Here is exactly what we collect and what happens to it."
     >
       <h2>Who we are</h2>
@@ -29,6 +29,11 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
         <li>
           <strong>Quote requests.</strong> When you send the &ldquo;Get a free quote&rdquo; form: your name, email address, WhatsApp number,
           travel dates, your message and the tours, vehicles or places you picked.
+        </li>
+        <li>
+          <strong>How you found us.</strong> When you send a quote, transfer or party request, we also receive the first page you opened on
+          this visit, the name of the website that sent you here (such as google.com) and, if you choose to tell us, how you found us. The
+          page details are held only in the open page, not in a cookie, and reach us only if you send the form.
         </li>
         <li>
           <strong>Messages.</strong> Anything you send us by WhatsApp, email or phone.
@@ -57,6 +62,7 @@ export default function PrivacyPage({ params }: { params: { locale: string } }) 
       <h2>Why we use it</h2>
       <ul>
         <li>To reply to your enquiry, plan your itinerary and arrange your tour or transfer (you asked us to).</li>
+        <li>To learn which websites and recommendations bring us enquiries (our legitimate interest in running the business).</li>
         <li>To check and publish scam warnings that help other travellers (our legitimate interest in keeping the guide accurate).</li>
         <li>To understand which pages are useful and improve the site (only with your consent).</li>
         <li>To measure our Facebook and Instagram ads and show them again to people who visited the site (only with your consent).</li>

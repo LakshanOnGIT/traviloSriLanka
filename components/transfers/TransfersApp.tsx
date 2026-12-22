@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { Check, CheckCircle2, Clock, MessageCircle, Send } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { trackFormError } from '@/components/site/AnalyticsEvents';
-import { whatsappLink, type EnquiryErrors } from '@/lib/enquiry';
+import FoundViaSelect from '@/components/site/FoundViaSelect';
+import { whatsappLink, type EnquiryErrors, type FoundVia } from '@/lib/enquiry';
+import { currentVisit } from '@/lib/visit';
 import { colomboToday } from '@/lib/parties/schedule';
 import { useI18n } from '@/lib/i18n/client';
 import { m } from '@/lib/i18n/mark';
@@ -15,7 +17,7 @@ import { hasTripDetails, readPrefill } from '@/lib/transfers/prefill';
 // visitor sees is translated. Error messages are kept in English and shown with t().
 type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string; whatsapp: boolean };
 
-const empty = { date: '', time: '', returnDate: '', flight: '', people: '2', bags: '2', pickup: '', dropoff: '', name: '', email: '', whatsapp: '', notes: '' };
+const empty = { date: '', time: '', returnDate: '', flight: '', people: '2', bags: '2', pickup: '', dropoff: '', name: '', email: '', whatsapp: '', notes: '', foundVia: '' as FoundVia | '' };
 
 const field = (bad?: string) =>
   `w-full rounded-xl border-2 px-4 py-2.5 transition-colors focus:border-saffron-400 focus:outline-none focus:ring-2 focus:ring-saffron-400 ${
@@ -85,6 +87,7 @@ export default function TransfersApp() {
     whatsapp: form.whatsapp,
     travelDates: [form.date && `${form.date}${form.time ? ` at ${form.time}` : ''}`, returnTrip && form.returnDate && `return ${form.returnDate}`].filter(Boolean).join(', '),
     interests: [`Transfer: ${what}`],
+    foundVia: form.foundVia,
     message: [
       form.flight && `Flight: ${form.flight}`,
       `People: ${form.people || 'not given'}, bags: ${form.bags || 'not given'}`,
@@ -101,7 +104,7 @@ export default function TransfersApp() {
     const honeypot = (e.currentTarget.elements.namedItem('website') as HTMLInputElement | null)?.value;
     setStatus({ kind: 'sending' });
     try {
-      const res = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, website: honeypot }) });
+      const res = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, ...currentVisit(), website: honeypot }) });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
         trackEvent('generate_lead', { event_category: 'transfers', event_label: routeId, value: price ?? 0 });
@@ -284,6 +287,7 @@ export default function TransfersApp() {
                 <Input label={t('Email')} name="email" type="email" value={form.email} onChange={set} error={errors.email && t(errors.email)} autoComplete="email" />
                 <Input label={t('WhatsApp number')} name="whatsapp" type="tel" value={form.whatsapp} onChange={set} error={errors.whatsapp && t(errors.whatsapp)} autoComplete="tel" placeholder="+44 7700 900123" />
                 <Input label={t('Anything else? (optional)')} name="notes" value={form.notes} onChange={set} placeholder={t('Child seat, extra stop, late arrival…')} />
+                <FoundViaSelect value={form.foundVia} onChange={(foundVia) => setForm({ ...form, foundVia })} className={field()} labelClassName="text-sm font-semibold" />
               </div>
               <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 

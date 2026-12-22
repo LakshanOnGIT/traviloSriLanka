@@ -88,3 +88,23 @@ describe('transfer bookings', () => {
     expect(decodeURIComponent(whatsappLink(value!))).toContain('book a transfer');
   });
 });
+
+describe('how they found us', () => {
+  it('tells the team the answer, the first page and the referring site', () => {
+    const { value } = validateEnquiry({ ...good, foundVia: 'friend', landingPage: '/transfers', referrer: 'google.com' });
+    const text = enquiryText(value!);
+    expect(text).toContain('Found us through: Friend or family');
+    expect(text).toContain('First page visited: /transfers');
+    expect(text).toContain('Came from: google.com');
+  });
+
+  it('never refuses an enquiry over odd tracking values, it drops them', () => {
+    const { value, errors } = validateEnquiry({ ...good, foundVia: 'hacker', landingPage: '/a\nEmail: x@y.zz', referrer: 'a b <script>' });
+    expect(errors).toEqual({});
+    expect(value).toMatchObject({ foundVia: '', landingPage: '', referrer: '' });
+  });
+
+  it('adds no lines when nothing is known', () => {
+    expect(enquiryText(validateEnquiry(good).value!)).not.toMatch(/Found us|First page|Came from/);
+  });
+});

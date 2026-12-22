@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { CheckCircle2, MessageCircle, Send } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 import { trackFormError } from '@/components/site/AnalyticsEvents';
-import { whatsappLink, type EnquiryErrors } from '@/lib/enquiry';
+import FoundViaSelect from '@/components/site/FoundViaSelect';
+import { whatsappLink, type EnquiryErrors, type FoundVia } from '@/lib/enquiry';
+import { currentVisit } from '@/lib/visit';
 import { useI18n } from '@/lib/i18n/client';
 import { m } from '@/lib/i18n/mark';
 import { nextDates, shortDate, weekdayName } from '@/lib/parties/schedule';
@@ -26,7 +28,7 @@ export const NEEDS = [
   { id: 'info', label: m('Just information for now'), hint: m("What's on, where and when") },
 ] as const;
 
-const empty = { name: '', email: '', whatsapp: '', group: '2', pickup: '', message: '' };
+const empty = { name: '', email: '', whatsapp: '', group: '2', pickup: '', message: '', foundVia: '' as FoundVia | '' };
 
 const field = (bad?: string) =>
   `w-full rounded-xl border-2 px-4 py-2.5 transition-colors focus:border-saffron-400 focus:outline-none focus:ring-2 focus:ring-saffron-400 ${
@@ -74,6 +76,7 @@ export default function PartyBookingForm({
     interests: [`Party: ${whatLabel}`, ...needLabels],
     message: [`Group size: ${form.group || 'not given'}`, form.pickup && `Pickup: ${form.pickup}`, form.message].filter(Boolean).join('\n'),
     language: locale,
+    foundVia: form.foundVia,
   };
   const waLink = whatsappLink(payload);
 
@@ -91,7 +94,7 @@ export default function PartyBookingForm({
       const res = await fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...payload, website: honeypot }),
+        body: JSON.stringify({ ...payload, ...currentVisit(), website: honeypot }),
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
@@ -255,6 +258,7 @@ export default function PartyBookingForm({
           </span>
           <input name="message" className={field()} placeholder={t('Birthday, table for 6, vegetarian food…')} value={form.message} onChange={set} />
         </label>
+        <FoundViaSelect value={form.foundVia} onChange={(foundVia) => setForm({ ...form, foundVia })} className={field()} labelClassName="text-sm font-semibold" />
       </div>
 
       {/* Hidden from people; bots fill it in. */}
